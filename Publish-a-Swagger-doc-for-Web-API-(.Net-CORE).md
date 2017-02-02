@@ -2,11 +2,10 @@
 
 ## Install the Nuget Package
    make sure in Nuget Manager you check the *Pre-Release* checkbox
-   `Swashbuckle.swaggerGen` 
-   `Swashbuckle.swaggerUi`
+    `Swashbuckle.swaggerGen` 
+    `Swashbuckle.swaggerUi`
 ## Code changes in WebAPI *Startup.cs*
 ### In *ConfigureServices()* method
-    
             `var pathToDoc = Configuration["Swagger:Path"];`
 
             `// Register the Swagger generator, defining one or more Swagger documents`
@@ -24,7 +23,7 @@
                 `options.DescribeAllEnumsAsStrings();`
             `});`
 
-### In Configure() method
+### In *Configure()* method  
             `// Enable middleware to serve generated Swagger as a JSON endpoint.`
             `app.UseSwagger();`
 
@@ -34,7 +33,7 @@
 ## Enable CORS
 ### Install the Nuget package: 
         Install the nuget package Microsoft.ASPNetCore.Cors. Make sure the 'Pre-release' checkbox is checked.
-### Code changes in Startup.cs in method ConfigureServices(): 
+### Code changes in *Startup.cs* in method *ConfigureServices()*: 
         `services.AddCors(options =>`
             `{`
                 `options.AddPolicy("MySpecificOriginPolicy",`
@@ -46,10 +45,10 @@
                  `options.Filters.Add(new CorsAuthorizationFilterFactory("MySpecificOriginPolicy"));`
             `}); // add the CorsAuthorizationFilterFactory filter to the global filter collection`
 
-### Code changes in Startup.cs in method Configure():
+### Code changes in *Startup.cs* in method *Configure()*: 
        `app.UseCors("MySpecificOriginPolicy");`
 
-## Run the Swagger UI
+## Run the Swagger UI 
      Hit F5 and browse to http://localhost:<port>/swagger/ui
 
 
